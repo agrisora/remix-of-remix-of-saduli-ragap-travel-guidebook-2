@@ -4,7 +4,7 @@ export const trip = {
   title: ["City Tour", "Garut"] as const,
   name: "City Tour Garut",
   duration: "2 Hari 1 Malam",
-  tagline: "Pengalaman perjalanan gathering yang terkurasi sempurna",
+  tagline: "Menyatu dengan keindahan alam Garut: sejuknya pegunungan, jernihnya sungai, dan hijaunya hamparan kebun teh",
   price: "Rp 1.100.000",
   whatsapp: "0897-7724-463",
   whatsappLink: "https://wa.me/628977724463",
