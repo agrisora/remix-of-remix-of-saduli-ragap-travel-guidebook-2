@@ -6,7 +6,7 @@ export const trip = {
   duration: "2 Hari 1 Malam",
   tagline: "Menyatu dengan keindahan alam Garut: sejuknya pegunungan, jernihnya sungai, dan hijaunya hamparan kebun teh",
   price: "Rp 1.100.000",
-  hotel: "Hotel di Garut",
+  hotel: "Hotel",
   meals: "Makan 3x",
   whatsapp: "0897-7724-463",
   whatsappLink: "https://wa.me/628977724463",
