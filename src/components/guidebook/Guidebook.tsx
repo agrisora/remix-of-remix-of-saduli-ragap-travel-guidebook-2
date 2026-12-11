@@ -218,7 +218,7 @@ export function Guidebook() {
             <span className="gb-chip border-2 border-foreground/70">Penawaran Gathering</span>
           </div>
           <div className="absolute inset-x-[60px] bottom-[130px]">
-            <p className="gb-kicker text-brand-teal">Preference Trip · {trip.brand}</p>
+            <p className="gb-chip bg-primary text-[22px] text-primary-foreground shadow-lg">Preference Trip · {trip.brand}</p>
             <h1 className="gb-display mt-4 text-[210px]">
               {trip.title[0]}
               <br />
