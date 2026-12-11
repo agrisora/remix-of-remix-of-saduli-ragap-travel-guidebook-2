@@ -19,8 +19,8 @@ import logo from "@/assets/saduli-logo.png.asset.json";
 import cover from "@/assets/jeep-lava.jpg.asset.json";
 import fungames from "@/assets/fungames.jpg.asset.json";
 import offroad from "@/assets/jeep-shower.jpg.asset.json";
-import hotel from "@/assets/hotel-kampung-sumber-alam.jpg.asset.json";
-import hotelRoom from "@/assets/hotel-kampung-sumber-alam-kolam.jpg.asset.json";
+import hotel from "@/assets/hotel-cottage-danau.jpg.asset.json";
+import hotelRoom from "@/assets/hotel-cottage-hutan.jpg.asset.json";
 import armadaCabin from "@/assets/armada-cabin.jpg.asset.json";
 import armadaExterior from "@/assets/armada-tampak-luar.jpg.asset.json";
 import armadaSeatDouble from "@/assets/armada-seat-double.jpg.asset.json";
@@ -324,12 +324,12 @@ export function Guidebook() {
 
         {/* 5 — Hotel */}
         <Sheet n={5} label="Menginap di hotel">
-          <img src={hotel.url} alt="Deretan cottage kayu beratap ijuk di atas kolam dengan pegunungan Garut di belakang" className="absolute inset-x-0 top-0 h-[640px] w-full object-cover" />
+          <img src={hotel.url} alt="Deretan cottage kayu di tepi danau dengan perahu dan bunga teratai" className="absolute inset-x-0 top-0 h-[640px] w-full object-cover" />
           <div className="absolute inset-x-0 top-0 h-[640px] bg-linear-to-b from-background/60 via-transparent to-background" />
           <TopBar section="Akomodasi" />
           <img
             src={hotelRoom.url}
-            alt="Cottage kayu di tepi kolam teratai"
+            alt="Cottage kayu di tengah rimbun hutan pakis"
             className="absolute top-[470px] right-[60px] h-[330px] w-[440px] rounded-3xl border-[6px] border-paper object-cover shadow-2xl"
           />
           <div className="absolute inset-x-[60px] bottom-[130px]">
@@ -486,7 +486,6 @@ export function Guidebook() {
               </a>
             </div>
             <p className="mt-9 max-w-[800px] text-[19px] leading-[1.5] text-muted-foreground">{closingLine}</p>
-            <p className="mt-4 text-[11px] leading-[1.4] text-muted-foreground/60">Foto hotel: Daniel Julie (CC BY 2.0) &amp; Arabsalam (CC BY-SA 4.0), Wikimedia Commons</p>
           </div>
         </Sheet>
       </main>
