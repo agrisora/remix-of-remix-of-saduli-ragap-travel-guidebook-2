@@ -68,14 +68,14 @@ function Sheet({
         <footer className="absolute inset-x-0 bottom-0">
           <div className="flex items-center justify-between px-[60px] pb-6">
             <LogoChip size={58} />
-            <div className="flex items-center gap-7 text-[19px] font-semibold">
+            <div className="flex items-center gap-6 text-[17px] font-semibold">
               <span className="flex items-center gap-2">
-                <MessageCircle className="size-5" /> {trip.whatsapp}
+                <MessageCircle className="size-[18px]" /> {trip.whatsapp}
               </span>
               <span className="flex items-center gap-2">
-                <AtSign className="size-5" /> {trip.instagram.replace("@", "")}
+                <AtSign className="size-[18px]" /> {trip.instagram.replace("@", "")}
               </span>
-              <span className="font-display text-[26px] tracking-wide opacity-80">
+              <span className="font-display text-[22px] tracking-wide opacity-80">
                 {pad(n)} / {pad(TOTAL)}
               </span>
             </div>
@@ -129,14 +129,14 @@ function ActivitySheet({
             {icon}
           </span>
         </div>
-        <p className="gb-kicker mt-7 text-brand-teal">{kicker}</p>
-        <h2 className="gb-display mt-3 text-[112px]">{title}</h2>
-        <div className="mt-6 flex gap-3">
+        <p className="gb-kicker mt-6 text-brand-teal">{kicker}</p>
+        <h2 className="gb-display mt-3 text-[92px]">{title}</h2>
+        <div className="mt-5 flex flex-wrap gap-3">
           <span className="gb-chip bg-paper text-ink">{chips[0]}</span>
           <span className="gb-chip gb-rainbow text-ink">{chips[1]}</span>
         </div>
-        <p className="mt-7 max-w-[760px] text-[25px] leading-[1.45] font-medium">{body}</p>
-        <p className="mt-4 max-w-[760px] text-[20px] leading-[1.5] text-muted-foreground">
+        <p className="mt-6 max-w-[760px] text-[22px] leading-[1.45] font-medium">{body}</p>
+        <p className="mt-4 max-w-[760px] text-[18px] leading-[1.5] text-muted-foreground">
           {closingLine}
         </p>
       </div>
@@ -149,13 +149,13 @@ function Schedule({ day, title, rows, tone }: { day: string; title: string; rows
     <div>
       <div className="flex items-center gap-4">
         <span className={`gb-chip text-ink ${tone}`}>{day}</span>
-        <span className="text-[20px] font-extrabold tracking-[0.06em] uppercase">{title}</span>
+        <span className="text-[17px] font-extrabold tracking-[0.05em] uppercase">{title}</span>
       </div>
       <ol className="mt-4 ml-5 border-l-[3px] border-ink/15">
         {rows.map(([time, activity]) => (
-          <li key={time + activity} className="relative flex gap-5 py-[4px] pl-7 text-[18.5px] leading-[1.3]">
+          <li key={time + activity} className="relative flex gap-5 py-[4px] pl-7 text-[16.5px] leading-[1.35]">
             <span className={`absolute top-[10px] -left-[8px] size-[13px] rounded-full ${tone}`} />
-            <span className="w-[150px] shrink-0 font-bold tabular-nums">{time}</span>
+            <span className="w-[138px] shrink-0 font-bold tabular-nums">{time}</span>
             <span className="font-medium">{activity}</span>
           </li>
         ))}
@@ -220,34 +220,34 @@ export function Guidebook() {
             <span className="gb-chip border-2 border-foreground/70">Penawaran Gathering</span>
           </div>
           <div className="absolute inset-x-[60px] bottom-[130px]">
-            <p className="gb-chip bg-primary text-[22px] text-primary-foreground shadow-lg">Preference Trip · {trip.brand}</p>
-            <h1 className="gb-display mt-4 text-[210px]">
+            <p className="gb-chip bg-primary text-[18px] text-primary-foreground shadow-lg">Preference Trip · {trip.brand}</p>
+            <h1 className="gb-display mt-4 text-[168px]">
               {trip.title[0]}
               <br />
               <span className="gb-text-warm">{trip.title[1]}</span>
             </h1>
-            <p className="mt-5 max-w-[720px] text-[26px] leading-[1.4] font-semibold">{trip.tagline}</p>
-            <div className="mt-7 flex gap-3">
+            <p className="mt-5 max-w-[720px] text-[22px] leading-[1.45] font-semibold">{trip.tagline}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
               <span className="gb-chip bg-paper text-ink">Full Trip</span>
               <span className="gb-chip gb-rainbow text-ink">{trip.duration}</span>
             </div>
-            <div className="mt-8 grid grid-cols-4 gap-4">
+            <div className="mt-7 grid grid-cols-4 gap-4">
               {(
                 [
-                  [<Bus key="i" className="size-9" />, "Big Bus Legrest", "20 seat"],
-                  [<Home key="i" className="size-9" />, "Hotel", "1 malam"],
-                  [<Utensils key="i" className="size-9" />, trip.meals, "Selama trip"],
-                  [<Camera key="i" className="size-9" />, "Dokumentasi", "Eksekutif + drone"],
+                  [<Bus key="i" className="size-8" />, "Big Bus Legrest", "20 seat"],
+                  [<Home key="i" className="size-8" />, "Hotel", "1 malam"],
+                  [<Utensils key="i" className="size-8" />, trip.meals, "Selama trip"],
+                  [<Camera key="i" className="size-8" />, "Dokumentasi", "Eksekutif + drone"],
                 ] as const
               ).map(([icon, a, b]) => (
-                <div key={a} className="rounded-2xl border border-foreground/25 bg-background/55 px-5 py-5 backdrop-blur-sm">
+                <div key={a} className="min-w-0 rounded-2xl border border-foreground/25 bg-background/55 px-4 py-4 backdrop-blur-sm">
                   <span className="text-brand-yellow">{icon}</span>
-                  <p className="mt-3 text-[21px] leading-tight font-extrabold uppercase">{a}</p>
-                  <p className="mt-1 text-[18px] text-muted-foreground">{b}</p>
+                  <p className="mt-3 text-[17px] leading-[1.2] font-extrabold uppercase">{a}</p>
+                  <p className="mt-1 text-[15px] leading-[1.35] text-muted-foreground">{b}</p>
                 </div>
               ))}
             </div>
-            <p className="gb-kicker mt-7 text-[17px] whitespace-nowrap opacity-90">Fun Offroad Lava Gunung Guntur · Fun Games · Hotel 1 Malam</p>
+            <p className="gb-kicker mt-6 max-w-full text-[14px] leading-[1.6] tracking-[0.16em] opacity-90">Fun Offroad Lava Gunung Guntur · Fun Games · Hotel 1 Malam</p>
           </div>
         </Sheet>
 
@@ -255,12 +255,12 @@ export function Guidebook() {
         <Sheet n={2} label="Sekilas perjalanan" paper>
           <TopBar section="Sekilas" />
           <div className="absolute inset-x-[60px] top-[118px]">
-            <h2 className="gb-display text-[120px]">
+            <h2 className="gb-display text-[96px]">
               Sekilas
               <br />
               <span className="gb-text-warm">Perjalanan</span>
             </h2>
-            <p className="mt-6 max-w-[780px] text-[25px] leading-[1.5] font-medium">
+            <p className="mt-5 max-w-[780px] text-[22px] leading-[1.5] font-medium">
               Saatnya lepaskan penat dari rutinitas dan satukan energi. Dua hari penuh keseruan
               untuk tim Anda: offroad di hamparan lava Gunung Guntur, fun games yang bikin kompak,
               dan istirahat nyaman di hotel.
@@ -274,9 +274,9 @@ export function Guidebook() {
                   ["2", "Aktivitas utama"],
                 ] as const
               ).map(([big, small]) => (
-                <div key={small} className="rounded-2xl bg-ink px-5 py-6 text-paper">
-                  <p className="gb-display gb-text-warm text-[84px]">{big}</p>
-                  <p className="mt-2 text-[19px] font-bold tracking-wide uppercase">{small}</p>
+                <div key={small} className="min-w-0 rounded-2xl bg-ink px-5 py-5 text-paper">
+                  <p className="gb-display gb-text-warm text-[66px]">{big}</p>
+                  <p className="mt-2 text-[16px] leading-[1.3] font-bold tracking-wide uppercase">{small}</p>
                 </div>
               ))}
             </div>
@@ -285,8 +285,8 @@ export function Guidebook() {
                 <p className="gb-kicker text-brand-blue">Isi Guidebook</p>
                 <ul className="mt-4">
                   {toc.map(([p, t]) => (
-                    <li key={p} className="flex items-baseline gap-4 border-b border-ink/15 py-[6px] text-[24px] font-bold">
-                      <span className="font-display w-[52px] text-[30px] text-brand-magenta">{p}</span>
+                    <li key={p} className="flex items-baseline gap-4 border-b border-ink/15 py-[7px] text-[20px] font-bold">
+                      <span className="font-display w-[46px] shrink-0 text-[26px] text-brand-magenta">{p}</span>
                       <span>{t}</span>
                     </li>
                   ))}
@@ -342,17 +342,17 @@ export function Guidebook() {
                 <BedDouble className="size-9" />
               </span>
             </div>
-            <p className="gb-kicker mt-7 text-brand-teal">Istirahat nyaman di</p>
-            <h2 className="gb-display mt-3 text-[112px]">Hotel 1 Malam</h2>
-            <div className="mt-6 flex gap-3">
+            <p className="gb-kicker mt-6 text-brand-teal">Istirahat nyaman di</p>
+            <h2 className="gb-display mt-3 text-[92px]">Hotel 1 Malam</h2>
+            <div className="mt-5 flex flex-wrap gap-3">
               <span className="gb-chip bg-paper text-ink">{trip.hotel}</span>
               <span className="gb-chip gb-rainbow text-ink">{trip.meals}</span>
             </div>
-            <p className="mt-7 max-w-[760px] text-[25px] leading-[1.45] font-medium">
+            <p className="mt-6 max-w-[760px] text-[22px] leading-[1.45] font-medium">
               Selepas seru-seruan offroad, rombongan beristirahat satu malam di hotel. Makan malam
               bersama, tidur nyenyak, lalu sarapan sebelum lanjut fun games di hari kedua.
             </p>
-            <p className="mt-4 max-w-[760px] text-[20px] leading-[1.5] text-muted-foreground">{closingLine}</p>
+            <p className="mt-4 max-w-[760px] text-[18px] leading-[1.5] text-muted-foreground">{closingLine}</p>
           </div>
         </Sheet>
 
@@ -361,10 +361,10 @@ export function Guidebook() {
           <TopBar section="Armada" />
           <div className="absolute inset-x-[60px] top-[122px]">
             <p className="gb-kicker text-brand-blue">Perjalanan nyaman dengan</p>
-            <h2 className="gb-display mt-3 text-[112px]">
+            <h2 className="gb-display mt-3 text-[92px]">
               Big Bus <span className="gb-text-warm">Legrest</span>
             </h2>
-            <div className="mt-5 flex gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <span className="gb-chip bg-ink text-paper">{fleet.seats}</span>
               <span className="gb-chip gb-rainbow text-ink">{fleet.model}</span>
             </div>
@@ -386,15 +386,15 @@ export function Guidebook() {
               ).map(([src, cap]) => (
                 <figure key={cap} className="relative h-[170px] overflow-hidden rounded-2xl">
                   <img src={src} alt={cap} className="h-full w-full object-cover object-bottom" />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-ink/80 px-4 py-2 text-[17px] font-bold text-paper">
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-[15px] font-bold text-paper">
                     {cap}
                   </figcaption>
                 </figure>
               ))}
             </div>
-            <dl className="mt-4 rounded-3xl bg-ink px-8 py-5 text-[19px] leading-[1.35] text-paper">
+            <dl className="mt-4 rounded-3xl bg-ink px-7 py-5 text-[17px] leading-[1.4] text-paper">
               {fleet.specs.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[130px_1fr] gap-3 border-b border-paper/15 py-[8px] last:border-0">
+                <div key={k} className="grid grid-cols-[120px_minmax(0,1fr)] gap-3 border-b border-paper/15 py-[8px] last:border-0">
                   <dt className="font-extrabold tracking-wide text-brand-yellow uppercase">{k}</dt>
                   <dd className="font-medium">{v}</dd>
                 </div>
@@ -408,8 +408,8 @@ export function Guidebook() {
           <TopBar section="Jadwal" />
           <div className="absolute inset-x-[60px] top-[108px]">
             <div className="flex items-end justify-between">
-              <h2 className="gb-display text-[88px]">Itinerary</h2>
-              <p className="mb-3 flex items-center gap-2 text-[19px] font-bold">
+              <h2 className="gb-display text-[72px]">Itinerary</h2>
+              <p className="mb-2 flex max-w-[520px] items-center justify-end gap-2 text-right text-[16px] leading-[1.35] font-bold">
                 <MapPin className="size-6 text-brand-magenta" /> Meeting point: lokasi yang sudah ditentukan
               </p>
             </div>
@@ -430,29 +430,29 @@ export function Guidebook() {
           <div className="absolute inset-x-0 top-0 h-[560px] bg-linear-to-b from-background/70 via-background/20 to-background" />
           <TopBar section="Harga" />
           <div className="absolute inset-x-[60px] top-[150px]">
-            <h2 className="gb-display text-[104px]">Trip {trip.name}</h2>
-            <div className="mt-4 flex gap-3">
+            <h2 className="gb-display text-[84px]">Trip {trip.name}</h2>
+            <div className="mt-4 flex flex-wrap gap-3">
               <span className="gb-chip bg-paper text-ink">Full Trip</span>
               <span className="gb-chip gb-rainbow text-ink">{trip.duration}</span>
             </div>
             <div className="mt-9 rounded-3xl bg-paper px-10 py-8 text-ink shadow-2xl">
               <p className="gb-kicker text-brand-blue">All include start from</p>
-              <p className="mt-2 flex items-baseline gap-4">
-                <span className="gb-display text-[132px]">{trip.price}</span>
-                <span className="text-[34px] font-extrabold">/ pax</span>
+              <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="gb-display text-[106px]">{trip.price}</span>
+                <span className="text-[28px] font-extrabold">/ pax</span>
               </p>
             </div>
-            <h3 className="gb-display mt-10 text-[46px]">
+            <h3 className="gb-display mt-9 text-[38px] leading-[1.05]">
               Fasilitas yang <span className="gb-text-warm">pasti kamu dapat</span>
             </h3>
             <div className="mt-6 grid grid-cols-2 gap-x-10 gap-y-7">
               {facilities.map((g) => (
                 <div key={g.heading}>
-                  <p className="text-[19px] font-extrabold tracking-[0.12em] text-brand-teal uppercase">{g.heading}</p>
+                  <p className="text-[16px] font-extrabold tracking-[0.1em] text-brand-teal uppercase">{g.heading}</p>
                   <ul className="mt-3 flex flex-col gap-[9px]">
                     {g.items.map((it) => (
-                      <li key={it} className="flex items-start gap-3 text-[21.5px] leading-[1.3] font-semibold">
-                        <Check className="mt-[3px] size-6 shrink-0 text-brand-yellow" strokeWidth={3} />
+                      <li key={it} className="flex items-start gap-3 text-[18.5px] leading-[1.35] font-semibold">
+                        <Check className="mt-[3px] size-5 shrink-0 text-brand-yellow" strokeWidth={3} />
                         {it}
                       </li>
                     ))}
@@ -470,28 +470,28 @@ export function Guidebook() {
           <TopBar section="Kontak" />
           <div className="absolute inset-x-[60px] top-[190px]">
             <LogoChip size={150} />
-            <p className="gb-kicker mt-12 text-brand-teal">Kalau jadi ikut</p>
-            <h2 className="gb-display mt-3 text-[150px]">
+            <p className="gb-kicker mt-10 text-brand-teal">Kalau jadi ikut</p>
+            <h2 className="gb-display mt-3 text-[120px]">
               Sampai jumpa
               <br />
               di <span className="gb-text-warm">Garut</span>
             </h2>
-            <p className="mt-6 text-[26px] leading-[1.45] font-semibold">
+            <p className="mt-6 text-[22px] leading-[1.45] font-semibold">
               Kalau nggak jadi ikut, sampai jumpa di status WhatsApp.
             </p>
             <div className="mt-12 grid grid-cols-2 gap-5">
-              <a href={trip.whatsappLink} className="rounded-3xl bg-paper px-8 py-7 text-ink">
-                <MessageCircle className="size-10 text-brand-blue" />
-                <p className="gb-kicker mt-4 text-[17px] opacity-70">WhatsApp Admin</p>
-                <p className="gb-display mt-2 text-[54px]">{trip.whatsapp}</p>
+              <a href={trip.whatsappLink} className="min-w-0 rounded-3xl bg-paper px-7 py-6 text-ink">
+                <MessageCircle className="size-9 text-brand-blue" />
+                <p className="gb-kicker mt-4 text-[15px] opacity-70">WhatsApp Admin</p>
+                <p className="gb-display mt-2 text-[44px] break-all">{trip.whatsapp}</p>
               </a>
-              <a href={trip.instagramLink} className="rounded-3xl bg-paper px-8 py-7 text-ink">
-                <AtSign className="size-10 text-brand-magenta" />
-                <p className="gb-kicker mt-4 text-[17px] opacity-70">Instagram</p>
-                <p className="gb-display mt-2 text-[54px] normal-case">{trip.instagram}</p>
+              <a href={trip.instagramLink} className="min-w-0 rounded-3xl bg-paper px-7 py-6 text-ink">
+                <AtSign className="size-9 text-brand-magenta" />
+                <p className="gb-kicker mt-4 text-[15px] opacity-70">Instagram</p>
+                <p className="gb-display mt-2 text-[44px] normal-case break-all">{trip.instagram}</p>
               </a>
             </div>
-            <p className="mt-10 max-w-[800px] text-[22px] leading-[1.5] text-muted-foreground">{closingLine}</p>
+            <p className="mt-9 max-w-[800px] text-[19px] leading-[1.5] text-muted-foreground">{closingLine}</p>
           </div>
         </Sheet>
       </main>
