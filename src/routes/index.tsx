@@ -4,7 +4,7 @@ import { Guidebook } from "@/components/guidebook/Guidebook";
 
 const title = "Guidebook City Tour Garut — Saduli Ragap";
 const description =
-  "Penawaran paket gathering City Tour Garut 2 hari 1 malam: rafting, fun games, jeep Land Rover, cottage & BBQ bersama Saduli Ragap.";
+  "Penawaran paket gathering City Tour Garut 2 hari 1 malam: fun offroad lava Gunung Guntur, fun games, dan hotel 1 malam bersama Saduli Ragap.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
