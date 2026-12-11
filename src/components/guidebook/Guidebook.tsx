@@ -123,7 +123,7 @@ function ActivitySheet({
       <div className="absolute inset-x-0 top-0 h-[902px] bg-linear-to-b from-background/65 via-transparent via-30% to-background" />
       <TopBar section="Aktivitas" />
       <div className="absolute inset-x-[60px] bottom-[130px]">
-        <span className="flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <span className="gb-icon3d gb-c-orange">
           {icon}
         </span>
         <p className="gb-kicker mt-6 text-brand-teal">{kicker}</p>
@@ -231,15 +231,15 @@ export function Guidebook() {
             <div className="mt-7 grid grid-cols-4 gap-4">
               {(
                 [
-                  [<Bus key="i" className="size-8" />, "Big Bus Legrest", "Kursi lapang"],
-                  [<Home key="i" className="size-8" />, "Hotel", "Menginap"],
-                  [<Utensils key="i" className="size-8" />, "Makan", "Pagi, siang, malam"],
-                  [<Camera key="i" className="size-8" />, "Dokumentasi", "Foto & drone"],
+                  [<Bus key="i" />, "Big Bus Legrest", "Kursi lapang"],
+                  [<Home key="i" />, "Hotel", "Menginap"],
+                  [<Utensils key="i" />, "Makan", "Pagi, siang, malam"],
+                  [<Camera key="i" />, "Dokumentasi", "Foto & drone"],
                 ] as const
-              ).map(([icon, a, b]) => (
+              ).map(([icon, a, b], i) => (
                 <div key={a} className="min-w-0 rounded-2xl border border-foreground/25 bg-background/55 px-4 py-4 backdrop-blur-sm">
-                  <span className="text-brand-yellow">{icon}</span>
-                  <p className="mt-3 text-[17px] leading-[1.2] font-extrabold uppercase">{a}</p>
+                  <span className={"gb-icon3d sm " + ["gb-c-blue","gb-c-teal","gb-c-orange","gb-c-magenta"][i]}>{icon}</span>
+                  <p className="mt-4 text-[17px] leading-[1.2] font-extrabold uppercase">{a}</p>
                   <p className="mt-1 text-[15px] leading-[1.35] text-muted-foreground">{b}</p>
                 </div>
               ))}
@@ -265,15 +265,15 @@ export function Guidebook() {
             <div className="mt-9 grid grid-cols-4 gap-4">
               {(
                 [
-                  [<Bus className="size-7" />, "Bus legrest", "Perjalanan nyaman"],
-                  [<Mountain className="size-7" />, "Offroad lava", "Kaki Gunung Guntur"],
-                  [<PartyPopper className="size-7" />, "Fun games", "Bikin tim kompak"],
-                  [<BedDouble className="size-7" />, "Hotel", "Tidur nyenyak"],
+                  [<Bus />, "Bus legrest", "Perjalanan nyaman"],
+                  [<Mountain />, "Offroad lava", "Kaki Gunung Guntur"],
+                  [<PartyPopper />, "Fun games", "Bikin tim kompak"],
+                  [<BedDouble />, "Hotel", "Tidur nyenyak"],
                 ] as const
-              ).map(([icon, big, small]) => (
+              ).map(([icon, big, small], i) => (
                 <div key={big} className="min-w-0 rounded-2xl bg-ink px-5 py-5 text-paper">
-                  <span className="text-brand-yellow">{icon}</span>
-                  <p className="gb-display mt-3 text-[30px] leading-none">{big}</p>
+                  <span className={"gb-icon3d sm " + ["gb-c-blue","gb-c-orange","gb-c-magenta","gb-c-teal"][i]}>{icon}</span>
+                  <p className="gb-display mt-4 text-[30px] leading-none">{big}</p>
                   <p className="mt-2 text-[15px] leading-[1.3] font-bold tracking-wide uppercase">{small}</p>
                 </div>
               ))}
@@ -307,7 +307,7 @@ export function Guidebook() {
           body="Naik jeep 4x4 menyusuri hamparan pasir dan batu lava di kaki Gunung Guntur. Jalur menantang dengan pemandangan gunung yang gagah, plus shower bambu di tengah jalur yang bikin rombongan teriak senang."
           photo={offroad.url}
           alt="Dua peserta berdiri di atap jeep tertawa saat melewati shower bambu di jalur offroad Garut"
-          icon={<Mountain className="size-9" />}
+          icon={<Mountain />}
           position="object-center"
         />
 
@@ -319,7 +319,7 @@ export function Guidebook() {
           body="Saatnya lepaskan penat dari rutinitas dan satukan energi di arena permainan. Rangkaian games kelompok yang bikin tim makin kompak dan penuh tawa."
           photo={fungames.url}
           alt="Peserta bermain fun games dengan bubuk warna"
-          icon={<PartyPopper className="size-9" />}
+          icon={<PartyPopper />}
         />
 
         {/* 5 — Hotel */}
@@ -333,8 +333,8 @@ export function Guidebook() {
             className="absolute top-[470px] right-[60px] h-[330px] w-[440px] rounded-3xl border-[6px] border-paper object-cover shadow-2xl"
           />
           <div className="absolute inset-x-[60px] bottom-[130px]">
-            <span className="flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <BedDouble className="size-9" />
+            <span className="gb-icon3d gb-c-violet">
+              <BedDouble />
             </span>
             <p className="gb-kicker mt-6 text-brand-teal">Istirahat nyaman di</p>
             <h2 className="gb-display mt-3 text-[92px]">Menginap di Hotel</h2>
@@ -475,12 +475,12 @@ export function Guidebook() {
             </p>
             <div className="mt-12 grid grid-cols-2 gap-5">
               <a href={trip.whatsappLink} className="min-w-0 rounded-3xl bg-paper px-7 py-6 text-ink">
-                <MessageCircle className="size-9 text-brand-blue" />
+                <span className="gb-icon3d sm gb-c-teal"><MessageCircle /></span>
                 <p className="gb-kicker mt-4 text-[15px] opacity-70">WhatsApp Admin</p>
                 <p className="gb-display mt-2 text-[44px] break-all">{trip.whatsapp}</p>
               </a>
               <a href={trip.instagramLink} className="min-w-0 rounded-3xl bg-paper px-7 py-6 text-ink">
-                <AtSign className="size-9 text-brand-magenta" />
+                <span className="gb-icon3d sm gb-c-magenta"><AtSign /></span>
                 <p className="gb-kicker mt-4 text-[15px] opacity-70">Instagram</p>
                 <p className="gb-display mt-2 text-[44px] normal-case break-all">{trip.instagram}</p>
               </a>

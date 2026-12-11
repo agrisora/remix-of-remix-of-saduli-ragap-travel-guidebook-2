@@ -250,3 +250,37 @@
     break-inside: avoid;
   }
 }
+
+/* 3D glossy icon tile, colour set via --c */
+.gb-icon3d {
+  --c: var(--brand-yellow);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  color: oklch(1 0 0);
+  background:
+    radial-gradient(120% 90% at 30% 15%, oklch(1 0 0 / 0.55), transparent 45%),
+    linear-gradient(160deg, color-mix(in oklch, var(--c) 80%, white), var(--c) 55%, color-mix(in oklch, var(--c) 70%, black));
+  box-shadow:
+    inset 0 2px 1px oklch(1 0 0 / 0.6),
+    inset 0 -5px 8px color-mix(in oklch, var(--c) 55%, black),
+    0 6px 0 color-mix(in oklch, var(--c) 50%, black),
+    0 14px 22px oklch(0 0 0 / 0.35);
+}
+.gb-icon3d > svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 2px 0 color-mix(in oklch, var(--c) 45%, black)) drop-shadow(0 3px 3px oklch(0 0 0 / 0.25));
+}
+.gb-icon3d.sm { width: 60px; height: 60px; border-radius: 18px; }
+.gb-icon3d.sm > svg { width: 32px; height: 32px; }
+.gb-c-teal { --c: var(--brand-teal); }
+.gb-c-blue { --c: var(--brand-blue); }
+.gb-c-violet { --c: var(--brand-violet); }
+.gb-c-magenta { --c: var(--brand-magenta); }
+.gb-c-orange { --c: var(--brand-orange); }
