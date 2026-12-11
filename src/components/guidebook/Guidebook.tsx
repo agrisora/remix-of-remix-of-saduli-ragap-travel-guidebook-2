@@ -16,9 +16,9 @@ import {
 
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/saduli-logo.png.asset.json";
-import cover from "@/assets/guntur-sampul.jpg.asset.json";
+import cover from "@/assets/jeep-lava.jpg.asset.json";
 import fungames from "@/assets/fungames.jpg.asset.json";
-import offroad from "@/assets/offroad-lava.jpg.asset.json";
+import offroad from "@/assets/jeep-shower.jpg.asset.json";
 import hotel from "@/assets/hotel.jpg.asset.json";
 import hotelRoom from "@/assets/hotel-kamar.jpg.asset.json";
 import armadaCabin from "@/assets/armada-cabin.jpg.asset.json";
@@ -105,6 +105,7 @@ function ActivitySheet({
   photo,
   alt,
   icon,
+  position = "object-top",
 }: {
   n: number;
   kicker: string;
@@ -114,10 +115,11 @@ function ActivitySheet({
   photo: string;
   alt: string;
   icon: ReactNode;
+  position?: string;
 }) {
   return (
     <Sheet n={n} label={title}>
-      <img src={photo} alt={alt} className="absolute inset-x-0 top-0 h-[900px] w-full object-cover object-top" />
+      <img src={photo} alt={alt} className={"absolute inset-x-0 top-0 h-[900px] w-full object-cover " + position} />
       <div className="absolute inset-x-0 top-0 h-[902px] bg-linear-to-b from-background/65 via-transparent via-30% to-background" />
       <TopBar section="Aktivitas" />
       <div className="absolute inset-x-[60px] bottom-[130px]">
@@ -208,7 +210,7 @@ export function Guidebook() {
       >
         {/* 1 — Sampul */}
         <Sheet n={1} label="Sampul">
-          <img src={cover.url} alt="Rombongan jeep melintasi hamparan lava Gunung Guntur" className="gb-photo" fetchPriority="high" />
+          <img src={cover.url} alt="Dua peserta berdiri di atap jeep melintasi jalur lava dengan Gunung Guntur di belakang" className="gb-photo" fetchPriority="high" />
           <div className="gb-shade" />
           <div className="absolute inset-x-[60px] top-[52px] flex items-center justify-between">
             <LogoChip size={92} />
@@ -302,10 +304,11 @@ export function Guidebook() {
           kicker="Jelajah jalur lava dengan jeep"
           title="Offroad Lava Guntur"
           chips={["Fun Offroad", "Gunung Guntur, Garut"]}
-          body="Naik jeep 4x4 menyusuri hamparan pasir dan batu lava di kaki Gunung Guntur. Jalur menantang dengan pemandangan gunung yang gagah, seru dan aman dinikmati bersama rombongan."
+          body="Naik jeep 4x4 menyusuri hamparan pasir dan batu lava di kaki Gunung Guntur. Jalur menantang dengan pemandangan gunung yang gagah, plus shower bambu di tengah jalur yang bikin rombongan teriak senang."
           photo={offroad.url}
-          alt="Jeep 4x4 menanjak di jalur lava Gunung Guntur"
+          alt="Dua peserta berdiri di atap jeep tertawa saat melewati shower bambu di jalur offroad Garut"
           icon={<Mountain className="size-9" />}
+          position="object-center"
         />
 
         <ActivitySheet
