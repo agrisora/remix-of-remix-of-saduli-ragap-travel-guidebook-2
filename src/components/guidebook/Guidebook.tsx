@@ -4,25 +4,23 @@ import {
   Camera,
   Check,
   Download,
-  Flame,
+  BedDouble,
   Home,
   MapPin,
   MessageCircle,
   AtSign,
   Utensils,
-  Waves,
   Mountain,
   PartyPopper,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/saduli-logo.png.asset.json";
-import rafting from "@/assets/rafting.jpg.asset.json";
-import rafting2 from "@/assets/rafting2.jpg.asset.json";
+import cover from "@/assets/guntur-sampul.jpg.asset.json";
 import fungames from "@/assets/fungames.jpg.asset.json";
-import offroad from "@/assets/offroad.jpg.asset.json";
-import cottage from "@/assets/cottage.jpg.asset.json";
-import bbq from "@/assets/bbq.jpg.asset.json";
+import offroad from "@/assets/offroad-lava.jpg.asset.json";
+import hotel from "@/assets/hotel.jpg.asset.json";
+import hotelRoom from "@/assets/hotel-kamar.jpg.asset.json";
 import armadaCabin from "@/assets/armada-cabin.jpg.asset.json";
 import armadaExterior from "@/assets/armada-tampak-luar.jpg.asset.json";
 import armadaSeatDouble from "@/assets/armada-seat-double.jpg.asset.json";
@@ -33,7 +31,7 @@ import armadaToilet from "@/assets/armada-toilet.jpg.asset.json";
 import lake from "@/assets/lake.jpg.asset.json";
 import { closingLine, dayOne, dayTwo, facilities, fleet, trip, type ScheduleRow } from "./content";
 
-const TOTAL = 10;
+const TOTAL = 9;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function LogoChip({ size = 64 }: { size?: number }) {
@@ -167,14 +165,13 @@ function Schedule({ day, title, rows, tone }: { day: string; title: string; rows
 }
 
 const toc = [
-  ["03", "Rafting Palayangan"],
-  ["04", "Cottage & BBQ"],
-  ["05", "Fun Games"],
-  ["06", "Offroad Land Rover"],
-  ["07", "Armada Bus"],
-  ["08", "Itinerary"],
-  ["09", "Fasilitas & Harga"],
-  ["10", "Hubungi Kami"],
+  ["03", "Offroad Lava Gunung Guntur"],
+  ["04", "Fun Games"],
+  ["05", "Hotel 1 Malam"],
+  ["06", "Armada Bus"],
+  ["07", "Itinerary"],
+  ["08", "Fasilitas & Harga"],
+  ["09", "Hubungi Kami"],
 ] as const;
 
 export function Guidebook() {
@@ -216,7 +213,7 @@ export function Guidebook() {
       >
         {/* 1 — Sampul */}
         <Sheet n={1} label="Sampul">
-          <img src={rafting.url} alt="Peserta gathering arung jeram di sungai" className="gb-photo" fetchPriority="high" />
+          <img src={cover.url} alt="Rombongan jeep melintasi hamparan lava Gunung Guntur" className="gb-photo" fetchPriority="high" />
           <div className="gb-shade" />
           <div className="absolute inset-x-[60px] top-[52px] flex items-center justify-between">
             <LogoChip size={92} />
@@ -238,8 +235,8 @@ export function Guidebook() {
               {(
                 [
                   [<Bus key="i" className="size-9" />, "Big Bus Legrest", "20 seat"],
-                  [<Home key="i" className="size-9" />, "Cottage / Villa", "1 malam"],
-                  [<Utensils key="i" className="size-9" />, "Makan 4x", "Selama trip"],
+                  [<Home key="i" className="size-9" />, "Hotel", "1 malam"],
+                  [<Utensils key="i" className="size-9" />, trip.meals, "Selama trip"],
                   [<Camera key="i" className="size-9" />, "Dokumentasi", "Eksekutif + drone"],
                 ] as const
               ).map(([icon, a, b]) => (
@@ -250,7 +247,7 @@ export function Guidebook() {
                 </div>
               ))}
             </div>
-            <p className="gb-kicker mt-7 text-[17px] whitespace-nowrap opacity-90">Rafting · Fun Games · Jeep Land Rover · Cottage & BBQ</p>
+            <p className="gb-kicker mt-7 text-[17px] whitespace-nowrap opacity-90">Fun Offroad Lava Gunung Guntur · Fun Games · Hotel 1 Malam</p>
           </div>
         </Sheet>
 
@@ -264,16 +261,17 @@ export function Guidebook() {
               <span className="gb-text-warm">Perjalanan</span>
             </h2>
             <p className="mt-6 max-w-[780px] text-[25px] leading-[1.5] font-medium">
-              Saatnya lepaskan penat dari rutinitas dan satukan energi. Dua hari penuh petualangan
-              untuk tim Anda: arung jeram, off road, permainan seru, dan malam hangat di cottage.
+              Saatnya lepaskan penat dari rutinitas dan satukan energi. Dua hari penuh keseruan
+              untuk tim Anda: offroad di hamparan lava Gunung Guntur, fun games yang bikin kompak,
+              dan istirahat nyaman di hotel.
             </p>
             <div className="mt-9 grid grid-cols-4 gap-4">
               {(
                 [
                   ["2", "Hari 1 malam"],
                   ["20", "Seat legrest"],
-                  ["4x", "Makan"],
-                  ["3", "Aktivitas utama"],
+                  ["3x", "Makan"],
+                  ["2", "Aktivitas utama"],
                 ] as const
               ).map(([big, small]) => (
                 <div key={small} className="rounded-2xl bg-ink px-5 py-6 text-paper">
@@ -295,7 +293,7 @@ export function Guidebook() {
                 </ul>
               </div>
               <div className="flex flex-col gap-4 pt-[44px]">
-                {[rafting2.url, offroad.url, cottage.url].map((src) => (
+                {[offroad.url, fungames.url, hotel.url].map((src) => (
                   <img key={src} src={src} alt="" className="h-[140px] w-full rounded-2xl object-cover" />
                 ))}
               </div>
@@ -306,49 +304,18 @@ export function Guidebook() {
         <ActivitySheet
           n={3}
           num="01"
-          kicker="Basah-basahan di"
-          title="Rafting Palayangan"
-          chips={["Situ Cileunca", "Palayangan River Side"]}
-          body="Taklukkan jeram Sungai Palayangan bersama satu tim, satu perahu, satu teriakan. Dimulai dari tenangnya Situ Cileunca, lalu meluncur di antara tebing hijau Pangalengan."
-          photo={rafting2.url}
-          alt="Rombongan mengangkat dayung di atas perahu karet"
-          icon={<Waves className="size-9" />}
+          kicker="Jelajah jalur lava dengan jeep"
+          title="Offroad Lava Guntur"
+          chips={["Fun Offroad", "Gunung Guntur, Garut"]}
+          body="Naik jeep 4x4 menyusuri hamparan pasir dan batu lava di kaki Gunung Guntur. Jalur menantang dengan pemandangan gunung yang gagah, seru dan aman dinikmati bersama rombongan."
+          photo={offroad.url}
+          alt="Jeep 4x4 menanjak di jalur lava Gunung Guntur"
+          icon={<Mountain className="size-9" />}
         />
 
-        {/* 4 — Cottage & BBQ */}
-        <Sheet n={4} label="Cottage & BBQ">
-          <img src={cottage.url} alt="Deretan cottage kayu di tepi danau" className="absolute inset-x-0 top-0 h-[640px] w-full object-cover" />
-          <div className="absolute inset-x-0 top-0 h-[640px] bg-linear-to-b from-background/60 via-transparent to-background" />
-          <TopBar section="Akomodasi" />
-          <img
-            src={bbq.url}
-            alt="Barbeque dan api unggun malam hari"
-            className="absolute top-[470px] right-[60px] h-[330px] w-[440px] rounded-3xl border-[6px] border-paper object-cover shadow-2xl"
-          />
-          <div className="absolute inset-x-[60px] bottom-[130px]">
-            <div className="flex items-end gap-6">
-              <span className="gb-outline-num">02</span>
-              <span className="mb-3 flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Flame className="size-9" />
-              </span>
-            </div>
-            <p className="gb-kicker mt-7 text-brand-teal">1 malam dengan</p>
-            <h2 className="gb-display mt-3 text-[112px]">Cottage & BBQ</h2>
-            <div className="mt-6 flex gap-3">
-              <span className="gb-chip bg-paper text-ink">1 Cottage</span>
-              <span className="gb-chip gb-rainbow text-ink">Isi / Share 10</span>
-            </div>
-            <p className="mt-7 max-w-[760px] text-[25px] leading-[1.45] font-medium">
-              Lepas penat selepas rafting dengan beristirahat di cottage, lalu tutup malam dengan
-              barbeque dan api unggun. Rasanya seperti semua menjadi sempurna.
-            </p>
-            <p className="mt-4 max-w-[760px] text-[20px] leading-[1.5] text-muted-foreground">{closingLine}</p>
-          </div>
-        </Sheet>
-
         <ActivitySheet
-          n={5}
-          num="03"
+          n={4}
+          num="02"
           kicker="Capacity building"
           title="Fun Games"
           chips={["Durasi", "Estimasi 2 jam lebih"]}
@@ -358,20 +325,39 @@ export function Guidebook() {
           icon={<PartyPopper className="size-9" />}
         />
 
-        <ActivitySheet
-          n={6}
-          num="04"
-          kicker="Ekspedisi lembah menggunakan"
-          title="Land Rover"
-          chips={["Explore Hutan", "Riung Gunung"]}
-          body="Naik jeep Land Rover klasik menembus jalur tanah, hutan, dan hamparan kebun teh Riung Gunung. Off road seru yang aman dinikmati bersama rombongan."
-          photo={offroad.url}
-          alt="Jeep Land Rover merah melintasi jalur berlumpur"
-          icon={<Mountain className="size-9" />}
-        />
+        {/* 5 — Hotel */}
+        <Sheet n={5} label="Hotel 1 malam">
+          <img src={hotel.url} alt="Hotel dengan kolam renang berlatar pegunungan" className="absolute inset-x-0 top-0 h-[640px] w-full object-cover" />
+          <div className="absolute inset-x-0 top-0 h-[640px] bg-linear-to-b from-background/60 via-transparent to-background" />
+          <TopBar section="Akomodasi" />
+          <img
+            src={hotelRoom.url}
+            alt="Kamar hotel dengan dua tempat tidur"
+            className="absolute top-[470px] right-[60px] h-[330px] w-[440px] rounded-3xl border-[6px] border-paper object-cover shadow-2xl"
+          />
+          <div className="absolute inset-x-[60px] bottom-[130px]">
+            <div className="flex items-end gap-6">
+              <span className="gb-outline-num">03</span>
+              <span className="mb-3 flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <BedDouble className="size-9" />
+              </span>
+            </div>
+            <p className="gb-kicker mt-7 text-brand-teal">Istirahat nyaman di</p>
+            <h2 className="gb-display mt-3 text-[112px]">Hotel 1 Malam</h2>
+            <div className="mt-6 flex gap-3">
+              <span className="gb-chip bg-paper text-ink">{trip.hotel}</span>
+              <span className="gb-chip gb-rainbow text-ink">{trip.meals}</span>
+            </div>
+            <p className="mt-7 max-w-[760px] text-[25px] leading-[1.45] font-medium">
+              Selepas seru-seruan offroad, rombongan beristirahat satu malam di hotel. Makan malam
+              bersama, tidur nyenyak, lalu sarapan sebelum lanjut fun games di hari kedua.
+            </p>
+            <p className="mt-4 max-w-[760px] text-[20px] leading-[1.5] text-muted-foreground">{closingLine}</p>
+          </div>
+        </Sheet>
 
-        {/* 7 — Armada */}
-        <Sheet n={7} label="Armada bus" paper>
+        {/* 6 — Armada */}
+        <Sheet n={6} label="Armada bus" paper>
           <TopBar section="Armada" />
           <div className="absolute inset-x-[60px] top-[122px]">
             <p className="gb-kicker text-brand-blue">Perjalanan nyaman dengan</p>
@@ -417,8 +403,8 @@ export function Guidebook() {
           </div>
         </Sheet>
 
-        {/* 8 — Itinerary */}
-        <Sheet n={8} label="Itinerary" paper>
+        {/* 7 — Itinerary */}
+        <Sheet n={7} label="Itinerary" paper>
           <TopBar section="Jadwal" />
           <div className="absolute inset-x-[60px] top-[108px]">
             <div className="flex items-end justify-between">
@@ -428,8 +414,8 @@ export function Guidebook() {
               </p>
             </div>
             <div className="mt-5 flex flex-col gap-5">
-              <Schedule day="Hari 1" title="Keberangkatan, rafting, check in, BBQ" rows={dayOne} tone="bg-brand-teal" />
-              <Schedule day="Hari 2" title="Fun games, off road jeep, check out, wisata belanja" rows={dayTwo} tone="bg-brand-orange" />
+              <Schedule day="Hari 1" title="Keberangkatan, offroad lava Guntur, check in hotel" rows={dayOne} tone="bg-brand-teal" />
+              <Schedule day="Hari 2" title="Sarapan, fun games, check out, wisata belanja" rows={dayTwo} tone="bg-brand-orange" />
             </div>
             <p className="mt-4 rounded-2xl bg-ink/7 px-6 py-3 text-[16px] leading-[1.45] font-medium">
               Jadwal dapat berubah sewaktu-waktu, baik waktu maupun tempat, menyesuaikan kondisi di
@@ -438,8 +424,8 @@ export function Guidebook() {
           </div>
         </Sheet>
 
-        {/* 9 — Fasilitas & harga */}
-        <Sheet n={9} label="Fasilitas dan harga">
+        {/* 8 — Fasilitas & harga */}
+        <Sheet n={8} label="Fasilitas dan harga">
           <img src={lake.url} alt="Danau dataran tinggi saat matahari terbit" className="absolute inset-x-0 top-0 h-[560px] w-full object-cover" />
           <div className="absolute inset-x-0 top-0 h-[560px] bg-linear-to-b from-background/70 via-background/20 to-background" />
           <TopBar section="Harga" />
@@ -477,9 +463,9 @@ export function Guidebook() {
           </div>
         </Sheet>
 
-        {/* 10 — Penutup */}
-        <Sheet n={10} label="Hubungi kami">
-          <img src={rafting.url} alt="" className="gb-photo" />
+        {/* 9 — Penutup */}
+        <Sheet n={9} label="Hubungi kami">
+          <img src={cover.url} alt="" className="gb-photo" />
           <div className="absolute inset-0 bg-background/80" />
           <TopBar section="Kontak" />
           <div className="absolute inset-x-[60px] top-[190px]">
