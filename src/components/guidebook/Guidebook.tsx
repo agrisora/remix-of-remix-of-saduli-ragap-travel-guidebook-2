@@ -19,8 +19,8 @@ import logo from "@/assets/saduli-logo.png.asset.json";
 import cover from "@/assets/jeep-lava.jpg.asset.json";
 import fungames from "@/assets/fungames.jpg.asset.json";
 import offroad from "@/assets/jeep-shower.jpg.asset.json";
-import hotel from "@/assets/hotel.jpg.asset.json";
-import hotelRoom from "@/assets/hotel-kamar.jpg.asset.json";
+import hotel from "@/assets/hotel-kampung-sumber-alam.jpg.asset.json";
+import hotelRoom from "@/assets/hotel-kampung-sumber-alam-kolam.jpg.asset.json";
 import armadaCabin from "@/assets/armada-cabin.jpg.asset.json";
 import armadaExterior from "@/assets/armada-tampak-luar.jpg.asset.json";
 import armadaSeatDouble from "@/assets/armada-seat-double.jpg.asset.json";
@@ -324,12 +324,12 @@ export function Guidebook() {
 
         {/* 5 — Hotel */}
         <Sheet n={5} label="Menginap di hotel">
-          <img src={hotel.url} alt="Hotel dengan kolam renang berlatar pegunungan" className="absolute inset-x-0 top-0 h-[640px] w-full object-cover" />
+          <img src={hotel.url} alt="Deretan cottage kayu beratap ijuk di atas kolam dengan pegunungan Garut di belakang" className="absolute inset-x-0 top-0 h-[640px] w-full object-cover" />
           <div className="absolute inset-x-0 top-0 h-[640px] bg-linear-to-b from-background/60 via-transparent to-background" />
           <TopBar section="Akomodasi" />
           <img
             src={hotelRoom.url}
-            alt="Kamar hotel dengan dua tempat tidur"
+            alt="Cottage kayu di tepi kolam teratai"
             className="absolute top-[470px] right-[60px] h-[330px] w-[440px] rounded-3xl border-[6px] border-paper object-cover shadow-2xl"
           />
           <div className="absolute inset-x-[60px] bottom-[130px]">
@@ -347,6 +347,7 @@ export function Guidebook() {
               lalu jeep sunrise dan sarapan di hotel sebelum check out.
             </p>
             <p className="mt-4 max-w-[760px] text-[18px] leading-[1.5] text-muted-foreground">{closingLine}</p>
+            <p className="mt-3 text-[12px] leading-[1.4] text-muted-foreground/80">Foto: Daniel Julie (CC BY 2.0) &amp; Arabsalam (CC BY-SA 4.0), Wikimedia Commons</p>
           </div>
         </Sheet>
 
@@ -409,7 +410,7 @@ export function Guidebook() {
             </div>
             <div className="mt-5 flex flex-col gap-5">
               <Schedule day="Hari 1" title="Keberangkatan, oleh-oleh, malam fun games" rows={dayOne} tone="bg-brand-teal" />
-              <Schedule day="Hari 2" title="Jeep sunrise Guntur, check out, wisata belanja" rows={dayTwo} tone="bg-brand-orange" />
+              <Schedule day="Hari 2" title="Jeep sunrise, fun games, wisata belanja" rows={dayTwo} tone="bg-brand-orange" />
             </div>
             <p className="mt-4 rounded-2xl bg-ink/7 px-6 py-3 text-[16px] leading-[1.45] font-medium">
               Jadwal dapat berubah sewaktu-waktu, baik waktu maupun tempat, menyesuaikan kondisi di

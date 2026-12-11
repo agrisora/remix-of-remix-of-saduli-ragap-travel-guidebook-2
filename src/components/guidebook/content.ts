@@ -34,7 +34,7 @@ export const dayOne: readonly ScheduleRow[] = [
 export const dayTwo: readonly ScheduleRow[] = [
   ["04.30", "Jeep sunrise di Gunung Guntur"],
   ["07.00", "Sarapan di hotel"],
-  ["08.00", "Waktu bebas di area hotel"],
+  ["08.00", "Fun games dan team building di area hotel"],
   ["10.00", "Check out hotel"],
   ["11.00", "Kunjungan ke sentra oleh-oleh khas Garut"],
   ["12.00", "Makan siang di restoran"],
