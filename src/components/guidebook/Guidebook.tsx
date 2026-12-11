@@ -347,7 +347,6 @@ export function Guidebook() {
               lalu jeep sunrise dan sarapan di hotel sebelum check out.
             </p>
             <p className="mt-4 max-w-[760px] text-[18px] leading-[1.5] text-muted-foreground">{closingLine}</p>
-            <p className="mt-3 text-[12px] leading-[1.4] text-muted-foreground/80">Foto: Daniel Julie (CC BY 2.0) &amp; Arabsalam (CC BY-SA 4.0), Wikimedia Commons</p>
           </div>
         </Sheet>
 
@@ -487,6 +486,7 @@ export function Guidebook() {
               </a>
             </div>
             <p className="mt-9 max-w-[800px] text-[19px] leading-[1.5] text-muted-foreground">{closingLine}</p>
+            <p className="mt-4 text-[11px] leading-[1.4] text-muted-foreground/60">Foto hotel: Daniel Julie (CC BY 2.0) &amp; Arabsalam (CC BY-SA 4.0), Wikimedia Commons</p>
           </div>
         </Sheet>
       </main>
