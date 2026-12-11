@@ -20,26 +20,20 @@ export const closingLine =
 export type ScheduleRow = readonly [time: string, activity: string];
 
 export const dayOne: readonly ScheduleRow[] = [
-  ["05.00 – 06.00", "Peserta berkumpul / stand by di lokasi yang sudah ditentukan"],
-  ["06.00 – 11.00", "Perjalanan menuju Garut"],
-  ["11.00 – 12.30", "Tiba di Garut dan makan siang di resto lokal"],
-  ["12.30 – 13.00", "Perjalanan menuju basecamp offroad Gunung Guntur"],
-  ["13.00 – 16.00", "Fun Offroad Lava Gunung Guntur"],
-  ["16.00 – 17.00", "Selesai offroad dan perjalanan menuju hotel"],
-  ["17.00", "Check in hotel"],
-  ["17.00 – 19.00", "Acara bebas / bersih-bersih"],
-  ["19.00 – 20.30", "Makan malam bersama"],
-  ["20.30 – 06.30", "Acara bebas / istirahat"],
+  ["05.00", "Peserta berkumpul di lokasi yang sudah ditentukan"],
+  ["06.00", "Perjalanan menuju Garut"],
+  ["11.00", "Tiba di Garut, makan siang di resto lokal"],
+  ["13.00", "Fun Offroad Lava Gunung Guntur"],
+  ["17.00", "Check in hotel, acara bebas"],
+  ["19.00", "Makan malam bersama, lalu istirahat"],
 ];
 
 export const dayTwo: readonly ScheduleRow[] = [
-  ["06.30 – 08.00", "Sarapan di hotel"],
-  ["08.00 – 10.30", "Fun games"],
-  ["10.30 – 12.00", "Bersih-bersih dan persiapan check out"],
-  ["12.00", "Check out hotel"],
-  ["12.00 – 13.30", "Wisata belanja di sentra oleh-oleh khas Garut"],
-  ["13.30 – 18.30", "Perjalanan pulang"],
-  ["18.30", "Tiba kembali dengan lancar, aman, dan selamat"],
+  ["06.30", "Sarapan di hotel"],
+  ["08.00", "Fun games"],
+  ["10.30", "Bersih-bersih dan check out hotel"],
+  ["12.00", "Wisata belanja oleh-oleh khas Garut"],
+  ["13.30", "Perjalanan pulang, tiba kembali dengan selamat"],
 ];
 
 export const facilities = [
@@ -62,7 +56,7 @@ export const facilities = [
 ] as const;
 
 export const fleet = {
-  seats: "20 Seat Double Legrest",
+  seats: "Kursi Double Legrest",
   model: "Jetbus 5 SHD",
   specs: [
     ["Armada", "Big Bus 20 Double Legrest Seat — Bagong Pariwisata"],

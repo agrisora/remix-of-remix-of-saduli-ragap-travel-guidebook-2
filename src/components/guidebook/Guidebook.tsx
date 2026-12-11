@@ -98,7 +98,6 @@ function TopBar({ section }: { section: string }) {
 
 function ActivitySheet({
   n,
-  num,
   kicker,
   title,
   chips,
@@ -108,7 +107,6 @@ function ActivitySheet({
   icon,
 }: {
   n: number;
-  num: string;
   kicker: string;
   title: string;
   chips: readonly [string, string];
@@ -123,12 +121,9 @@ function ActivitySheet({
       <div className="absolute inset-x-0 top-0 h-[902px] bg-linear-to-b from-background/65 via-transparent via-30% to-background" />
       <TopBar section="Aktivitas" />
       <div className="absolute inset-x-[60px] bottom-[130px]">
-        <div className="flex items-end gap-6">
-          <span className="gb-outline-num">{num}</span>
-          <span className="mb-3 flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
-            {icon}
-          </span>
-        </div>
+        <span className="flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
+          {icon}
+        </span>
         <p className="gb-kicker mt-6 text-brand-teal">{kicker}</p>
         <h2 className="gb-display mt-3 text-[92px]">{title}</h2>
         <div className="mt-5 flex flex-wrap gap-3">
@@ -155,7 +150,7 @@ function Schedule({ day, title, rows, tone }: { day: string; title: string; rows
         {rows.map(([time, activity]) => (
           <li key={time + activity} className="relative flex gap-5 py-[4px] pl-7 text-[16.5px] leading-[1.35]">
             <span className={`absolute top-[10px] -left-[8px] size-[13px] rounded-full ${tone}`} />
-            <span className="w-[138px] shrink-0 font-bold tabular-nums">{time}</span>
+            <span className="w-[80px] shrink-0 font-bold tabular-nums">{time}</span>
             <span className="font-medium">{activity}</span>
           </li>
         ))}
@@ -165,13 +160,13 @@ function Schedule({ day, title, rows, tone }: { day: string; title: string; rows
 }
 
 const toc = [
-  ["03", "Offroad Lava Gunung Guntur"],
-  ["04", "Fun Games"],
-  ["05", "Hotel 1 Malam"],
-  ["06", "Armada Bus"],
-  ["07", "Itinerary"],
-  ["08", "Fasilitas & Harga"],
-  ["09", "Hubungi Kami"],
+  "Offroad Lava Gunung Guntur",
+  "Fun Games",
+  "Menginap di Hotel",
+  "Armada Bus",
+  "Itinerary",
+  "Fasilitas & Harga",
+  "Hubungi Kami",
 ] as const;
 
 export function Guidebook() {
@@ -198,7 +193,7 @@ export function Guidebook() {
             <LogoChip size={40} />
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">Guidebook {trip.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{TOTAL} halaman · A4</p>
+              <p className="truncate text-xs text-muted-foreground">Panduan penawaran · A4</p>
             </div>
           </div>
           <Button size="sm" className="shrink-0" onClick={() => window.print()}>
@@ -234,10 +229,10 @@ export function Guidebook() {
             <div className="mt-7 grid grid-cols-4 gap-4">
               {(
                 [
-                  [<Bus key="i" className="size-8" />, "Big Bus Legrest", "20 seat"],
-                  [<Home key="i" className="size-8" />, "Hotel", "1 malam"],
-                  [<Utensils key="i" className="size-8" />, trip.meals, "Selama trip"],
-                  [<Camera key="i" className="size-8" />, "Dokumentasi", "Eksekutif + drone"],
+                  [<Bus key="i" className="size-8" />, "Big Bus Legrest", "Kursi lapang"],
+                  [<Home key="i" className="size-8" />, "Hotel", "Menginap"],
+                  [<Utensils key="i" className="size-8" />, "Makan", "Pagi, siang, malam"],
+                  [<Camera key="i" className="size-8" />, "Dokumentasi", "Foto & drone"],
                 ] as const
               ).map(([icon, a, b]) => (
                 <div key={a} className="min-w-0 rounded-2xl border border-foreground/25 bg-background/55 px-4 py-4 backdrop-blur-sm">
@@ -247,7 +242,7 @@ export function Guidebook() {
                 </div>
               ))}
             </div>
-            <p className="gb-kicker mt-6 max-w-full text-[14px] leading-[1.6] tracking-[0.16em] opacity-90">Fun Offroad Lava Gunung Guntur · Fun Games · Hotel 1 Malam</p>
+            <p className="gb-kicker mt-6 max-w-full text-[14px] leading-[1.6] tracking-[0.16em] opacity-90">Fun Offroad Lava Gunung Guntur · Fun Games · Menginap di Hotel</p>
           </div>
         </Sheet>
 
@@ -268,15 +263,16 @@ export function Guidebook() {
             <div className="mt-9 grid grid-cols-4 gap-4">
               {(
                 [
-                  ["2", "Hari 1 malam"],
-                  ["20", "Seat legrest"],
-                  ["3x", "Makan"],
-                  ["2", "Aktivitas utama"],
+                  [<Bus className="size-7" />, "Bus legrest", "Perjalanan nyaman"],
+                  [<Mountain className="size-7" />, "Offroad lava", "Kaki Gunung Guntur"],
+                  [<PartyPopper className="size-7" />, "Fun games", "Bikin tim kompak"],
+                  [<BedDouble className="size-7" />, "Hotel", "Tidur nyenyak"],
                 ] as const
-              ).map(([big, small]) => (
-                <div key={small} className="min-w-0 rounded-2xl bg-ink px-5 py-5 text-paper">
-                  <p className="gb-display gb-text-warm text-[66px]">{big}</p>
-                  <p className="mt-2 text-[16px] leading-[1.3] font-bold tracking-wide uppercase">{small}</p>
+              ).map(([icon, big, small]) => (
+                <div key={big} className="min-w-0 rounded-2xl bg-ink px-5 py-5 text-paper">
+                  <span className="text-brand-yellow">{icon}</span>
+                  <p className="gb-display mt-3 text-[30px] leading-none">{big}</p>
+                  <p className="mt-2 text-[15px] leading-[1.3] font-bold tracking-wide uppercase">{small}</p>
                 </div>
               ))}
             </div>
@@ -284,9 +280,9 @@ export function Guidebook() {
               <div>
                 <p className="gb-kicker text-brand-blue">Isi Guidebook</p>
                 <ul className="mt-4">
-                  {toc.map(([p, t]) => (
-                    <li key={p} className="flex items-baseline gap-4 border-b border-ink/15 py-[7px] text-[20px] font-bold">
-                      <span className="font-display w-[46px] shrink-0 text-[26px] text-brand-magenta">{p}</span>
+                  {toc.map((t) => (
+                    <li key={t} className="flex items-center gap-4 border-b border-ink/15 py-[7px] text-[20px] font-bold">
+                      <span className="gb-rainbow h-[3px] w-[24px] shrink-0 rounded-full" />
                       <span>{t}</span>
                     </li>
                   ))}
@@ -303,7 +299,6 @@ export function Guidebook() {
 
         <ActivitySheet
           n={3}
-          num="01"
           kicker="Jelajah jalur lava dengan jeep"
           title="Offroad Lava Guntur"
           chips={["Fun Offroad", "Gunung Guntur, Garut"]}
@@ -315,10 +310,9 @@ export function Guidebook() {
 
         <ActivitySheet
           n={4}
-          num="02"
           kicker="Capacity building"
           title="Fun Games"
-          chips={["Durasi", "Estimasi 2 jam lebih"]}
+          chips={["Penuh tawa", "Bikin kompak"]}
           body="Saatnya lepaskan penat dari rutinitas dan satukan energi di arena permainan. Rangkaian games kelompok yang bikin tim makin kompak dan penuh tawa."
           photo={fungames.url}
           alt="Peserta bermain fun games dengan bubuk warna"
@@ -326,7 +320,7 @@ export function Guidebook() {
         />
 
         {/* 5 — Hotel */}
-        <Sheet n={5} label="Hotel 1 malam">
+        <Sheet n={5} label="Menginap di hotel">
           <img src={hotel.url} alt="Hotel dengan kolam renang berlatar pegunungan" className="absolute inset-x-0 top-0 h-[640px] w-full object-cover" />
           <div className="absolute inset-x-0 top-0 h-[640px] bg-linear-to-b from-background/60 via-transparent to-background" />
           <TopBar section="Akomodasi" />
@@ -336,14 +330,11 @@ export function Guidebook() {
             className="absolute top-[470px] right-[60px] h-[330px] w-[440px] rounded-3xl border-[6px] border-paper object-cover shadow-2xl"
           />
           <div className="absolute inset-x-[60px] bottom-[130px]">
-            <div className="flex items-end gap-6">
-              <span className="gb-outline-num">03</span>
-              <span className="mb-3 flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <BedDouble className="size-9" />
-              </span>
-            </div>
+            <span className="flex size-[68px] items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <BedDouble className="size-9" />
+            </span>
             <p className="gb-kicker mt-6 text-brand-teal">Istirahat nyaman di</p>
-            <h2 className="gb-display mt-3 text-[92px]">Hotel 1 Malam</h2>
+            <h2 className="gb-display mt-3 text-[92px]">Menginap di Hotel</h2>
             <div className="mt-5 flex flex-wrap gap-3">
               <span className="gb-chip bg-paper text-ink">{trip.hotel}</span>
               <span className="gb-chip gb-rainbow text-ink">{trip.meals}</span>
