@@ -20,20 +20,26 @@ export const closingLine =
 export type ScheduleRow = readonly [time: string, activity: string];
 
 export const dayOne: readonly ScheduleRow[] = [
-  ["05.00", "Peserta berkumpul di lokasi yang sudah ditentukan"],
-  ["06.00", "Perjalanan menuju Garut"],
-  ["11.00", "Tiba di Garut, makan siang di resto lokal"],
-  ["13.00", "Fun Offroad Lava Gunung Guntur"],
-  ["17.00", "Check in hotel, acara bebas"],
-  ["19.00", "Makan malam bersama, lalu istirahat"],
+  ["08.00", "Bus standby, persiapan peserta gathering"],
+  ["09.30", "Berangkat menuju Garut"],
+  ["10.00", "Tiba di SBR pusat oleh-oleh, botram bersama"],
+  ["12.00", "Istirahat, sholat, makan (ISOMA)"],
+  ["14.00", "Menuju kabin/hotel"],
+  ["14.30", "Ramah tamah dan acara bebas"],
+  ["19.00", "Persiapan acara dan fun games"],
+  ["19.30", "Acara malam dan fun games"],
+  ["22.00", "Istirahat"],
 ];
 
 export const dayTwo: readonly ScheduleRow[] = [
-  ["06.30", "Sarapan di hotel"],
-  ["08.00", "Fun games"],
-  ["10.30", "Bersih-bersih dan check out hotel"],
-  ["12.00", "Wisata belanja oleh-oleh khas Garut"],
-  ["13.30", "Perjalanan pulang, tiba kembali dengan selamat"],
+  ["04.30", "Ngejeep sunrise di Gunung Guntur"],
+  ["07.00", "Sarapan di hotel"],
+  ["08.00", "Acara bebas di hotel"],
+  ["10.00", "Check out hotel"],
+  ["11.00", "Menuju sentra oleh-oleh khas Garut"],
+  ["12.00", "Makan siang di resto"],
+  ["13.30", "Sentra pengrajin kulit Sukaregang"],
+  ["16.00", "Perjalanan pulang, tiba di Bandung dengan aman dan selamat"],
 ];
 
 export const facilities = [

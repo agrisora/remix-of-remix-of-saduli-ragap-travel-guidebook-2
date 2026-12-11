@@ -408,8 +408,8 @@ export function Guidebook() {
               </p>
             </div>
             <div className="mt-5 flex flex-col gap-5">
-              <Schedule day="Hari 1" title="Keberangkatan, offroad lava Guntur, check in hotel" rows={dayOne} tone="bg-brand-teal" />
-              <Schedule day="Hari 2" title="Sarapan, fun games, check out, wisata belanja" rows={dayTwo} tone="bg-brand-orange" />
+              <Schedule day="Hari 1" title="Keberangkatan, oleh-oleh, malam fun games" rows={dayOne} tone="bg-brand-teal" />
+              <Schedule day="Hari 2" title="Jeep sunrise Guntur, check out, wisata belanja" rows={dayTwo} tone="bg-brand-orange" />
             </div>
             <p className="mt-4 rounded-2xl bg-ink/7 px-6 py-3 text-[16px] leading-[1.45] font-medium">
               Jadwal dapat berubah sewaktu-waktu, baik waktu maupun tempat, menyesuaikan kondisi di
