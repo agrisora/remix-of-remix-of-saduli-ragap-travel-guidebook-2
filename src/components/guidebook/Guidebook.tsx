@@ -23,10 +23,15 @@ import fungames from "@/assets/fungames.jpg.asset.json";
 import offroad from "@/assets/offroad.jpg.asset.json";
 import cottage from "@/assets/cottage.jpg.asset.json";
 import bbq from "@/assets/bbq.jpg.asset.json";
-import bus from "@/assets/bus.jpg.asset.json";
-import busInterior from "@/assets/bus-interior.jpg.asset.json";
+import armadaCabin from "@/assets/armada-cabin.jpg.asset.json";
+import armadaExterior from "@/assets/armada-exterior.jpg.asset.json";
+import armadaSeatDouble from "@/assets/armada-seat-double.jpg.asset.json";
+import armadaSeatSingle from "@/assets/armada-seat-single.jpg.asset.json";
+import armadaTv from "@/assets/armada-tv.jpg.asset.json";
+import armadaDispenser from "@/assets/armada-dispenser.jpg.asset.json";
+import armadaToilet from "@/assets/armada-toilet.jpg.asset.json";
 import lake from "@/assets/lake.jpg.asset.json";
-import { closingLine, dayOne, dayTwo, facilities, trip, type ScheduleRow } from "./content";
+import { closingLine, dayOne, dayTwo, facilities, fleet, trip, type ScheduleRow } from "./content";
 
 const TOTAL = 10;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -232,7 +237,7 @@ export function Guidebook() {
             <div className="mt-8 grid grid-cols-4 gap-4">
               {(
                 [
-                  [<Bus key="i" className="size-9" />, "Bus Seat 2-2", "Kapasitas 50"],
+                  [<Bus key="i" className="size-9" />, "Big Bus Legrest", "20 seat"],
                   [<Home key="i" className="size-9" />, "Cottage / Villa", "1 malam"],
                   [<Utensils key="i" className="size-9" />, "Makan 4x", "Selama trip"],
                   [<Camera key="i" className="size-9" />, "Dokumentasi", "Eksekutif + drone"],
@@ -266,7 +271,7 @@ export function Guidebook() {
               {(
                 [
                   ["2", "Hari 1 malam"],
-                  ["50", "Seat per bus"],
+                  ["20", "Seat legrest"],
                   ["4x", "Makan"],
                   ["3", "Aktivitas utama"],
                 ] as const
@@ -368,34 +373,47 @@ export function Guidebook() {
         {/* 7 — Armada */}
         <Sheet n={7} label="Armada bus" paper>
           <TopBar section="Armada" />
-          <div className="absolute inset-x-[60px] top-[130px]">
+          <div className="absolute inset-x-[60px] top-[122px]">
             <p className="gb-kicker text-brand-blue">Perjalanan nyaman dengan</p>
-            <h2 className="gb-display mt-3 text-[120px]">
-              SHD Jet Bus <span className="gb-text-warm">5+</span>
+            <h2 className="gb-display mt-3 text-[112px]">
+              Big Bus <span className="gb-text-warm">Legrest</span>
             </h2>
             <div className="mt-5 flex gap-3">
-              <span className="gb-chip bg-ink text-paper">50 Seat</span>
-              <span className="gb-chip gb-rainbow text-ink">Konfigurasi 2-2</span>
+              <span className="gb-chip bg-ink text-paper">{fleet.seats}</span>
+              <span className="gb-chip gb-rainbow text-ink">{fleet.model}</span>
             </div>
-            <img src={bus.url} alt="Bus pariwisata di jalan pegunungan" className="mt-8 h-[500px] w-full rounded-3xl object-cover" />
-            <div className="mt-5 grid grid-cols-[420px_1fr] gap-5">
-              <img src={busInterior.url} alt="Interior bus dengan kursi reclining 2-2" className="h-[360px] w-full rounded-3xl object-cover" />
-              <dl className="rounded-3xl bg-ink px-8 py-7 text-[20px] leading-[1.35] text-paper">
-                {(
-                  [
-                    ["Type", "New Hino RM280 ABS"],
-                    ["Tahun", "2025"],
-                    ["Karoseri", "Adiputro"],
-                    ["Fasilitas", "TV, audio karaoke, dispenser, USB & Type-C port, arm rest, reclining seat, lampu tidur & baca"],
-                  ] as const
-                ).map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[110px_1fr] gap-3 border-b border-paper/15 py-[11px] last:border-0">
-                    <dt className="font-extrabold tracking-wide text-brand-yellow uppercase">{k}</dt>
-                    <dd className="font-medium">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="mt-7 grid grid-cols-[1fr_330px] gap-4">
+              <img src={armadaCabin.url} alt="Kabin bus dengan kursi legrest biru" className="h-[400px] w-full rounded-3xl object-cover object-bottom" />
+              <div className="flex flex-col gap-4">
+                <img src={armadaExterior.url} alt="Tampak luar bus Jetbus 5 SHD" className="h-[192px] w-full rounded-3xl object-cover object-bottom" />
+                <img src={armadaSeatDouble.url} alt="Kursi double legrest" className="h-[192px] w-full rounded-3xl object-cover object-bottom" />
+              </div>
             </div>
+            <div className="mt-4 grid grid-cols-4 gap-4">
+              {(
+                [
+                  [armadaSeatSingle.url, "Kursi legrest"],
+                  [armadaTv.url, "LED TV"],
+                  [armadaDispenser.url, "Dispenser air"],
+                  [armadaToilet.url, "Toilet"],
+                ] as const
+              ).map(([src, cap]) => (
+                <figure key={cap} className="relative h-[170px] overflow-hidden rounded-2xl">
+                  <img src={src} alt={cap} className="h-full w-full object-cover object-bottom" />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-ink/80 px-4 py-2 text-[17px] font-bold text-paper">
+                    {cap}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <dl className="mt-4 rounded-3xl bg-ink px-8 py-5 text-[19px] leading-[1.35] text-paper">
+              {fleet.specs.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[130px_1fr] gap-3 border-b border-paper/15 py-[8px] last:border-0">
+                  <dt className="font-extrabold tracking-wide text-brand-yellow uppercase">{k}</dt>
+                  <dd className="font-medium">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Sheet>
 

@@ -51,7 +51,7 @@ export const dayTwo: readonly ScheduleRow[] = [
 export const facilities = [
   {
     heading: "Transportasi & Konsumsi",
-    items: ["Bus pariwisata seat 2-2", "Driver & co-driver", "BBM, parkir & tol", "Makan 4x", "Coffee break"],
+    items: ["Big bus 20 seat double legrest", "Driver & co-driver", "BBM, parkir & tol", "Makan 4x", "Coffee break"],
   },
   {
     heading: "Aktivitas & Akomodasi",
@@ -66,3 +66,14 @@ export const facilities = [
     items: ["Asuransi personal accident", "P3K standar", "Tip crew", "Fasilitas lainnya"],
   },
 ] as const;
+
+export const fleet = {
+  seats: "20 Seat Double Legrest",
+  model: "Jetbus 5 SHD",
+  specs: [
+    ["Armada", "Big Bus 20 Double Legrest Seat — Bagong Pariwisata"],
+    ["Type", "Jetbus 5 SHD, Mercedes-Benz OH 1626"],
+    ["Fasilitas", "AC, reclining seat, dispenser air, bagasi luas, LED TV entertainment, full audio entertainment, USB charging port, bantal & selimut (S&K)"],
+    ["Keamanan", "Berdokumen lengkap dan berstandar Sistem Manajemen Keselamatan (SMK) Kementerian Perhubungan"],
+  ],
+} as const;
