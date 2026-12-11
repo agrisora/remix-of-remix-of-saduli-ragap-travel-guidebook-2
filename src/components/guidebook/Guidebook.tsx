@@ -24,7 +24,7 @@ import offroad from "@/assets/offroad.jpg.asset.json";
 import cottage from "@/assets/cottage.jpg.asset.json";
 import bbq from "@/assets/bbq.jpg.asset.json";
 import armadaCabin from "@/assets/armada-cabin.jpg.asset.json";
-import armadaExterior from "@/assets/armada-exterior.jpg.asset.json";
+import armadaExterior from "@/assets/armada-bus-luar.jpg.asset.json";
 import armadaSeatDouble from "@/assets/armada-seat-double.jpg.asset.json";
 import armadaSeatSingle from "@/assets/armada-seat-single.jpg.asset.json";
 import armadaTv from "@/assets/armada-tv.jpg.asset.json";
