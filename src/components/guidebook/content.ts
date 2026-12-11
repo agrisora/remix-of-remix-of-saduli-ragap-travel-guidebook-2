@@ -64,10 +64,24 @@ export const facilities = [
 export const fleet = {
   seats: "Kursi Double Legrest",
   model: "Jetbus 5 SHD",
+  // [label, icon key] — the icon itself is mapped in Guidebook.tsx
+  facilities: [
+    ["AC", "ac"],
+    ["Reclining seat", "seat"],
+    ["Dispenser air", "water"],
+    ["Bagasi luas", "bagage"],
+    ["LED TV", "tv"],
+    ["Full audio", "audio"],
+    ["USB charging", "usb"],
+    ["Toilet", "toilet"],
+    ["Bantal & selimut", "bed"],
+  ] as const,
+  facilitiesNote: "Bantal & selimut sesuai ketersediaan (S&K)",
   specs: [
     ["Armada", "Big Bus 20 Double Legrest Seat — Bagong Pariwisata"],
     ["Type", "Jetbus 5 SHD, Mercedes-Benz OH 1626"],
-    ["Fasilitas", "AC, reclining seat, dispenser air, bagasi luas, LED TV entertainment, full audio entertainment, USB charging port, bantal & selimut (S&K)"],
     ["Keamanan", "Berdokumen lengkap dan berstandar Sistem Manajemen Keselamatan (SMK) Kementerian Perhubungan"],
   ],
 } as const;
+
+export type FleetIconKey = (typeof fleet.facilities)[number][1];

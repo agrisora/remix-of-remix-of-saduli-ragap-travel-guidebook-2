@@ -1,17 +1,25 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import {
+  Armchair,
+  BatteryCharging,
   Bus,
   Camera,
   Check,
   Download,
   BedDouble,
+  GlassWater,
   Home,
+  Luggage,
   MapPin,
   MessageCircle,
   AtSign,
+  Snowflake,
+  Toilet,
+  Tv,
   Utensils,
   Mountain,
   PartyPopper,
+  Volume2,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -24,15 +32,34 @@ import hotelRoom from "@/assets/hotel-cottage-hutan.jpg.asset.json";
 import armadaCabin from "@/assets/armada-cabin.jpg.asset.json";
 import armadaExterior from "@/assets/armada-tampak-luar.jpg.asset.json";
 import armadaSeatDouble from "@/assets/armada-seat-double.jpg.asset.json";
-import armadaSeatSingle from "@/assets/armada-seat-single.jpg.asset.json";
-import armadaTv from "@/assets/armada-tv.jpg.asset.json";
-import armadaDispenser from "@/assets/armada-dispenser.jpg.asset.json";
-import armadaToilet from "@/assets/armada-toilet.jpg.asset.json";
 import lake from "@/assets/lake.jpg.asset.json";
-import { closingLine, dayOne, dayTwo, facilities, fleet, trip, type ScheduleRow } from "./content";
+import {
+  closingLine,
+  dayOne,
+  dayTwo,
+  facilities,
+  fleet,
+  trip,
+  type FleetIconKey,
+  type ScheduleRow,
+} from "./content";
 
 const TOTAL = 9;
 const pad = (n: number) => String(n).padStart(2, "0");
+
+const FLEET_ICONS: Record<FleetIconKey, typeof Snowflake> = {
+  ac: Snowflake,
+  seat: Armchair,
+  water: GlassWater,
+  bagage: Luggage,
+  tv: Tv,
+  audio: Volume2,
+  usb: BatteryCharging,
+  toilet: Toilet,
+  bed: BedDouble,
+};
+
+const FLEET_COLORS = ["gb-c-blue", "gb-c-teal", "gb-c-orange", "gb-c-violet", "gb-c-magenta", "gb-c-blue"];
 
 function LogoChip({ size = 64 }: { size?: number }) {
   return (
@@ -362,38 +389,38 @@ export function Guidebook() {
               <span className="gb-chip bg-ink text-paper">{fleet.seats}</span>
               <span className="gb-chip gb-rainbow text-ink">{fleet.model}</span>
             </div>
-            <div className="mt-7 grid grid-cols-[1fr_330px] gap-4">
-              <img src={armadaCabin.url} alt="Kabin bus dengan kursi legrest biru" className="h-[400px] w-full rounded-3xl object-cover object-bottom" />
+            <div className="mt-6 grid grid-cols-[1fr_330px] gap-4">
+              <img src={armadaCabin.url} alt="Kabin bus dengan kursi legrest biru" className="h-[468px] w-full rounded-3xl object-cover object-bottom" />
               <div className="flex flex-col gap-4">
-                <img src={armadaExterior.url} alt="Tampak luar bus Jetbus 5 SHD" className="h-[192px] w-full rounded-3xl object-cover object-bottom" />
-                <img src={armadaSeatDouble.url} alt="Kursi double legrest" className="h-[192px] w-full rounded-3xl object-cover object-bottom" />
+                <img src={armadaExterior.url} alt="Tampak luar bus Jetbus 5 SHD" className="h-[226px] w-full rounded-3xl object-cover object-bottom" />
+                <img src={armadaSeatDouble.url} alt="Kursi double legrest" className="h-[226px] w-full rounded-3xl object-cover object-bottom" />
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-4 gap-4">
-              {(
-                [
-                  [armadaSeatSingle.url, "Kursi legrest"],
-                  [armadaTv.url, "LED TV"],
-                  [armadaDispenser.url, "Dispenser air"],
-                  [armadaToilet.url, "Toilet"],
-                ] as const
-              ).map(([src, cap]) => (
-                <figure key={cap} className="relative h-[170px] overflow-hidden rounded-2xl">
-                  <img src={src} alt={cap} className="h-full w-full object-cover object-bottom" />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-[15px] font-bold text-paper">
-                    {cap}
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="mt-6 rounded-3xl bg-ink px-7 py-6 text-paper">
+              <p className="gb-kicker text-[15px] text-brand-yellow">Fasilitas di dalam bus</p>
+              <div className="mt-5 grid grid-cols-3 gap-x-6 gap-y-4">
+                {fleet.facilities.map(([label, key], i) => {
+                  const Icon = FLEET_ICONS[key];
+                  return (
+                    <div key={label} className="flex min-w-0 items-center gap-3">
+                      <span className={"gb-icon3d xs " + FLEET_COLORS[i % FLEET_COLORS.length]}>
+                        <Icon />
+                      </span>
+                      <span className="text-[16px] leading-[1.15] font-bold">{label}</span>
+                    </div>
+                  );
+                })}
+              </div>
+              <dl className="mt-5 border-t border-paper/15 pt-4">
+                {fleet.specs.map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[110px_minmax(0,1fr)] gap-3 py-[6px] text-[16px] leading-[1.35]">
+                    <dt className="font-extrabold tracking-wide text-brand-yellow uppercase">{k}</dt>
+                    <dd className="font-medium">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-2 text-[13px] text-paper/60">{fleet.facilitiesNote}</p>
             </div>
-            <dl className="mt-4 rounded-3xl bg-ink px-7 py-5 text-[17px] leading-[1.4] text-paper">
-              {fleet.specs.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[120px_minmax(0,1fr)] gap-3 border-b border-paper/15 py-[8px] last:border-0">
-                  <dt className="font-extrabold tracking-wide text-brand-yellow uppercase">{k}</dt>
-                  <dd className="font-medium">{v}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </Sheet>
 

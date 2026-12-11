@@ -279,6 +279,8 @@
 }
 .gb-icon3d.sm { width: 60px; height: 60px; border-radius: 18px; }
 .gb-icon3d.sm > svg { width: 32px; height: 32px; }
+.gb-icon3d.xs { width: 46px; height: 46px; border-radius: 15px; }
+.gb-icon3d.xs > svg { width: 25px; height: 25px; stroke-width: 2.6; }
 .gb-c-teal { --c: var(--brand-teal); }
 .gb-c-blue { --c: var(--brand-blue); }
 .gb-c-violet { --c: var(--brand-violet); }
