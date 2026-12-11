@@ -162,7 +162,7 @@ function Schedule({ day, title, rows, tone }: { day: string; title: string; rows
 }
 
 const toc = [
-  "Offroad Lava Gunung Guntur",
+  "Jeep Sunrise Gunung Guntur",
   "Fun Games",
   "Menginap di Hotel",
   "Armada Bus",
@@ -244,7 +244,7 @@ export function Guidebook() {
                 </div>
               ))}
             </div>
-            <p className="gb-kicker mt-6 max-w-full text-[14px] leading-[1.6] tracking-[0.16em] opacity-90">Fun Offroad Lava Gunung Guntur · Fun Games · Menginap di Hotel</p>
+            <p className="gb-kicker mt-6 max-w-full text-[14px] leading-[1.6] tracking-[0.16em] opacity-90">Jeep Sunrise Gunung Guntur · Malam Fun Games · Menginap di Hotel</p>
           </div>
         </Sheet>
 
@@ -259,14 +259,14 @@ export function Guidebook() {
             </h2>
             <p className="mt-5 max-w-[780px] text-[22px] leading-[1.5] font-medium">
               Saatnya lepaskan penat dari rutinitas dan satukan energi. Dua hari penuh keseruan
-              untuk tim Anda: offroad di hamparan lava Gunung Guntur, fun games yang bikin kompak,
+              untuk tim Anda: malam fun games yang bikin kompak, jeep sunrise di Gunung Guntur,
               dan istirahat nyaman di hotel.
             </p>
             <div className="mt-9 grid grid-cols-4 gap-4">
               {(
                 [
                   [<Bus />, "Bus legrest", "Perjalanan nyaman"],
-                  [<Mountain />, "Offroad lava", "Kaki Gunung Guntur"],
+                  [<Mountain />, "Jeep sunrise", "Gunung Guntur"],
                   [<PartyPopper />, "Fun games", "Bikin tim kompak"],
                   [<BedDouble />, "Hotel", "Tidur nyenyak"],
                 ] as const
@@ -301,10 +301,10 @@ export function Guidebook() {
 
         <ActivitySheet
           n={3}
-          kicker="Jelajah jalur lava dengan jeep"
-          title="Offroad Lava Guntur"
-          chips={["Fun Offroad", "Gunung Guntur, Garut"]}
-          body="Naik jeep 4x4 menyusuri hamparan pasir dan batu lava di kaki Gunung Guntur. Jalur menantang dengan pemandangan gunung yang gagah, plus shower bambu di tengah jalur yang bikin rombongan teriak senang."
+          kicker="Berburu matahari terbit dengan jeep"
+          title="Jeep Sunrise Guntur"
+          chips={["Pagi buta", "Gunung Guntur, Garut"]}
+          body="Subuh di hari kedua, rombongan naik jeep 4x4 menyusuri jalur lava Gunung Guntur untuk menyambut matahari terbit. Udara sejuk, langit keemasan, pemandangan gunung yang gagah, plus shower bambu di tengah jalur yang bikin rombongan teriak senang."
           photo={offroad.url}
           alt="Dua peserta berdiri di atap jeep tertawa saat melewati shower bambu di jalur offroad Garut"
           icon={<Mountain />}
@@ -316,7 +316,7 @@ export function Guidebook() {
           kicker="Capacity building"
           title="Fun Games"
           chips={["Penuh tawa", "Bikin kompak"]}
-          body="Saatnya lepaskan penat dari rutinitas dan satukan energi di arena permainan. Rangkaian games kelompok yang bikin tim makin kompak dan penuh tawa."
+          body="Malam pertama jadi puncak keseruan: lepaskan penat dan satukan energi lewat acara malam dan fun games. Rangkaian games kelompok yang bikin tim makin kompak dan penuh tawa."
           photo={fungames.url}
           alt="Peserta bermain fun games dengan bubuk warna"
           icon={<PartyPopper />}
@@ -343,8 +343,8 @@ export function Guidebook() {
               <span className="gb-chip gb-rainbow text-ink">{trip.meals}</span>
             </div>
             <p className="mt-6 max-w-[760px] text-[22px] leading-[1.45] font-medium">
-              Selepas seru-seruan offroad, rombongan beristirahat satu malam di hotel. Makan malam
-              bersama, tidur nyenyak, lalu sarapan sebelum lanjut fun games di hari kedua.
+              Rombongan beristirahat satu malam di hotel: ramah tamah, malam fun games, tidur nyenyak,
+              lalu jeep sunrise dan sarapan di hotel sebelum check out.
             </p>
             <p className="mt-4 max-w-[760px] text-[18px] leading-[1.5] text-muted-foreground">{closingLine}</p>
           </div>
