@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Guidebook
+- Guidebook pages are fixed 1000x1414px sheets (`.gb-sheet`) scaled by the `--s` variable; size content in px inside a sheet, never in rem or viewport units. Why: the same layout must match on phones and in the A4 print/PDF output.
+- All guidebook wording, price and contacts live in `src/components/guidebook/content.ts`. Why: one place to update an offer.
