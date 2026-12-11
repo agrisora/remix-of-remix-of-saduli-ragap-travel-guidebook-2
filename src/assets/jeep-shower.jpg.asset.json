@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "dc846902-9cbc-4bef-b109-ef52bf5f0ca1",
-  "project_id": "372625b8-6f5c-40f8-88a6-9dd0e587a7fa",
-  "url": "/__l5e/assets-v1/dc846902-9cbc-4bef-b109-ef52bf5f0ca1/jeep-shower.jpg",
-  "r2_key": "a/v1/372625b8-6f5c-40f8-88a6-9dd0e587a7fa/dc846902-9cbc-4bef-b109-ef52bf5f0ca1/jeep-shower.jpg",
-  "original_filename": "jeep-shower.jpg",
-  "size": 847503,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-11T18:35:35Z"
+  "created_at": "2026-12-11T18:35:35Z",
+  "original_filename": "jeep-shower.jpg",
+  "project_id": "d7f0e859-804f-411e-875a-08a392557c84",
+  "r2_key": "a/v1/d7f0e859-804f-411e-875a-08a392557c84/dc846902-9cbc-4bef-b109-ef52bf5f0ca1/jeep-shower.jpg",
+  "size": 847503,
+  "url": "/__l5e/assets-v1/dc846902-9cbc-4bef-b109-ef52bf5f0ca1/jeep-shower.jpg",
+  "version": 1
 }
