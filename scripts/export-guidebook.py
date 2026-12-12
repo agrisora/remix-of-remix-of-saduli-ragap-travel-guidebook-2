@@ -28,6 +28,11 @@ async def export(destination: Path):
     from io import BytesIO
     reader = PdfReader(BytesIO(pdf))
     assert len(reader.pages) == 9
+    # Every colour-accented heading must survive as complete, selectable text.
+    expected = {0: "GARUT", 1: "PERJALANAN", 5: "LEGREST", 7: "PASTI KAMU DAPAT", 8: "GARUT"}
+    for index, heading in expected.items():
+        text = " ".join((reader.pages[index].extract_text() or "").split())
+        assert heading in text, f"Missing PDF heading on page {index + 1}: {heading}"
     writer = PdfWriter()
     writer.append(reader)
     writer.add_metadata({"/Title": "City Tour Garut — Saduli Ragap", "/Author": "Saduli Ragap"})

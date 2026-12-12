@@ -8,3 +8,4 @@
 - [x] Cantumkan 45 peserta pada penawaran paket
 - [x] Perbaiki Simpan PDF menjadi unduhan langsung dan verifikasi file hasil unduhan
 - [x] Hilangkan bayangan hitam bentuk dan ikon pada PDF, lalu periksa seluruh halaman
+- [ ] Perbaiki huruf hilang pada judul berwarna di seluruh PDF dan periksa hasil unduhan

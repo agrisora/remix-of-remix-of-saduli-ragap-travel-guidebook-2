@@ -305,6 +305,14 @@
 
 /* PDF: preserve coloured surfaces, but avoid dark rasterized shadow layers. */
 @media print {
+  .gb-text-warm {
+    /* Real text fill avoids incomplete gradient masks in mobile PDF viewers. */
+    background: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    color: var(--brand-orange) !important;
+    -webkit-text-fill-color: var(--brand-orange) !important;
+  }
   .gb-sheet,
   .gb-sheet * {
     box-shadow: none !important;
