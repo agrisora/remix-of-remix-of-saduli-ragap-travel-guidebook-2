@@ -21,8 +21,8 @@ export const closingLine =
 
 export const pdfCopy = {
   save: "Simpan PDF",
-  preparing: "Menyiapkan…",
-  error: "Foto atau font belum siap. Periksa koneksi, lalu coba simpan PDF lagi.",
+  url: "/guidebook-city-tour-garut.pdf",
+  filename: "Saduli-Ragap-City-Tour-Garut.pdf",
 };
 
 export type ScheduleRow = readonly [time: string, activity: string];
