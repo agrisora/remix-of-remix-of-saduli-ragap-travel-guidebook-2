@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Armchair,
   BatteryCharging,
@@ -19,6 +19,7 @@ import {
   Utensils,
   Mountain,
   PartyPopper,
+  LoaderCircle,
   Volume2,
 } from "lucide-react";
 
@@ -39,10 +40,12 @@ import {
   dayTwo,
   facilities,
   fleet,
+  pdfCopy,
   trip,
   type FleetIconKey,
   type ScheduleRow,
 } from "./content";
+import { printGuidebook } from "./print";
 
 const TOTAL = 9;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -200,6 +203,25 @@ const toc = [
 
 export function Guidebook() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const printingRef = useRef(false);
+  const [printing, setPrinting] = useState(false);
+  const [printError, setPrintError] = useState(false);
+
+  const savePdf = async () => {
+    const root = rootRef.current;
+    if (!root || printingRef.current) return;
+    printingRef.current = true;
+    setPrinting(true);
+    setPrintError(false);
+    try {
+      await printGuidebook(root);
+    } catch {
+      setPrintError(true);
+    } finally {
+      printingRef.current = false;
+      setPrinting(false);
+    }
+  };
 
   useEffect(() => {
     const el = rootRef.current;
@@ -225,10 +247,11 @@ export function Guidebook() {
               <p className="truncate text-xs text-muted-foreground">Panduan penawaran · A4</p>
             </div>
           </div>
-          <Button size="sm" className="shrink-0" onClick={() => window.print()}>
-            <Download /> Simpan PDF
+          <Button size="sm" className="min-w-[130px] shrink-0" disabled={printing} aria-busy={printing} onClick={savePdf}>
+            {printing ? <LoaderCircle className="animate-spin motion-reduce:animate-none" /> : <Download />} {printing ? pdfCopy.preparing : pdfCopy.save}
           </Button>
         </div>
+        {printError && <p role="alert" className="mx-auto max-w-[900px] px-3 pb-3 text-sm text-primary">{pdfCopy.error}</p>}
       </header>
 
       <main
@@ -462,6 +485,7 @@ export function Guidebook() {
                 <span className="gb-display text-[106px]">{trip.price}</span>
                 <span className="text-[28px] font-extrabold">{trip.priceUnit}</span>
               </p>
+              <p className="mt-3 text-[22px] font-bold">{trip.participants}</p>
             </div>
             <h3 className="gb-display mt-9 text-[38px] leading-[1.05]">
               Fasilitas yang <span className="gb-text-warm">pasti kamu dapat</span>

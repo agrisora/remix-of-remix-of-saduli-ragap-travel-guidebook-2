@@ -227,7 +227,10 @@
   }
   html,
   body {
-    background: white !important;
+    width: 210mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--background) !important;
   }
   * {
     print-color-adjust: exact;
@@ -237,17 +240,30 @@
     display: none !important;
   }
   .gb-root {
-    --s: 0.7937 !important;
+    --s: 0.7937007874 !important;
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
     padding: 0 !important;
     gap: 0 !important;
     max-width: none !important;
   }
   .gb-sheet {
+    width: 210mm;
+    height: 297mm;
     border-radius: 0;
     box-shadow: none;
     margin: 0;
     break-after: page;
     break-inside: avoid;
+  }
+  .gb-sheet:last-child {
+    break-after: auto;
+  }
+  .gb-sheet-inner {
+    /* Layout zoom avoids Chromium clipping transformed print layers. */
+    transform: none;
+    zoom: 0.7937007874;
   }
 }
 

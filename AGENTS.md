@@ -32,3 +32,5 @@ use the editor.
 ## Guidebook
 - Guidebook pages are fixed 1000x1414px sheets (`.gb-sheet`) scaled by the `--s` variable; size content in px inside a sheet, never in rem or viewport units. Why: the same layout must match on phones and in the A4 print/PDF output.
 - All guidebook wording, price and contacts live in `src/components/guidebook/content.ts`. Why: one place to update an offer.
+- Export guidebooks through native browser printing after fonts and original photos finish loading; never flatten sheets into screenshots. Why: PDF text stays sharp/selectable and photos retain their source resolution.
+- Use layout zoom instead of transforms for A4 print sheets. Why: Chromium clips transformed layers during multipage printing.

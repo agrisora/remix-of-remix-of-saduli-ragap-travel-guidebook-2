@@ -7,6 +7,7 @@ export const trip = {
   tagline: "Menyatu dengan keindahan alam Garut: sejuknya pegunungan, jernihnya sungai, dan hijaunya hamparan kebun teh",
   price: "Rp 50.000.000",
   priceUnit: "/ paket",
+  participants: "45 pax",
   hotel: "Hotel",
   meals: "Makan 3x",
   whatsapp: "0897-7724-463",
@@ -17,6 +18,12 @@ export const trip = {
 
 export const closingLine =
   "Karena kebersamaan adalah hadiah terbaik. Mari buat momen tak terlupakan penuh tawa, canda, dan keseruan tanpa batas.";
+
+export const pdfCopy = {
+  save: "Simpan PDF",
+  preparing: "Menyiapkan…",
+  error: "Foto atau font belum siap. Periksa koneksi, lalu coba simpan PDF lagi.",
+};
 
 export type ScheduleRow = readonly [time: string, activity: string];
 
