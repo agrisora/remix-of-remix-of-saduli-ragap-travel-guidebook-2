@@ -302,3 +302,15 @@
 .gb-c-violet { --c: var(--brand-violet); }
 .gb-c-magenta { --c: var(--brand-magenta); }
 .gb-c-orange { --c: var(--brand-orange); }
+
+/* PDF: preserve coloured surfaces, but avoid dark rasterized shadow layers. */
+@media print {
+  .gb-sheet,
+  .gb-sheet * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

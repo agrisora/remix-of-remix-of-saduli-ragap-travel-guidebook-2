@@ -34,3 +34,4 @@ use the editor.
 - All guidebook wording, price and contacts live in `src/components/guidebook/content.ts`. Why: one place to update an offer.
 - Generate the downloadable guidebook PDF with scripts/export-guidebook.py through native Chromium printing after fonts and original photos load; regenerate public/guidebook-city-tour-garut.pdf after any guidebook change. Why: direct downloads work without a print dialog while text stays sharp/selectable.
 - Use layout zoom instead of transforms for A4 print sheets. Why: Chromium clips transformed layers during multipage printing.
+- Disable box/text shadows and filter effects in print only, keeping coloured icon surfaces. Why: PDF renderers can display these effects as unwanted black patches.
