@@ -460,7 +460,7 @@ export function Guidebook() {
               <p className="gb-kicker text-brand-blue">All include start from</p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span className="gb-display text-[106px]">{trip.price}</span>
-                <span className="text-[28px] font-extrabold">/ pax</span>
+                <span className="text-[28px] font-extrabold">{trip.priceUnit}</span>
               </p>
             </div>
             <h3 className="gb-display mt-9 text-[38px] leading-[1.05]">
